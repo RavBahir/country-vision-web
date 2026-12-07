@@ -135,10 +135,12 @@ function NavList({
 }
 
 function SidebarFooter() {
+  const { session } = useSession();
   const logout = useLogout();
   const logoutUser = () => {
     logout();
   };
+  const signInHref = session?.kind === "user" ? allRoutes.PORTAL + allRoutes.LOGIN : allRoutes.LOGIN;
   return (
     <div className="grid gap-3">
       <div className="rounded-2xl bg-[#181410] p-4 text-white">
@@ -157,7 +159,7 @@ function SidebarFooter() {
         </a>
       </div>
       <Link
-        href={allRoutes.LOGIN}
+        href={signInHref}
         onClick={logoutUser}
         className="flex items-center gap-3 rounded-full px-4 py-2.5 text-sm text-[#1F1A15]/65 hover:bg-[#F1E7D8] hover:text-[#1F1A15]"
       >

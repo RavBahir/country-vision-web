@@ -1,21 +1,34 @@
 "use client";
 
-import { showToast } from "@/components/CustomToast";
+import { OfflineBanner } from "@/components/pwa/offline-banner";
 import { useSession } from "@/modules/auth/session";
 import TopNav from "@/modules/layout/Header";
 import Sidebar from "@/modules/layout/Sidebar";
-import { useRouter } from "next/navigation";
+import { allRoutes } from "@/routes/routes";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+
+const PORTAL_LOGIN_PATH = allRoutes.PORTAL + allRoutes.LOGIN;
 
 export default function PortalShell({ children }: { children: ReactNode }) {
   const [drawer, setDrawer] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
+  const isLoginRoute = pathname === PORTAL_LOGIN_PATH;
 
   const { isLoading, isAuthenticated } = useSession();
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) router.replace("/login");
-  }, [isLoading, isAuthenticated, router]);
+    if (isLoginRoute) return;
+    if (!isLoading && !isAuthenticated) router.replace(allRoutes.LOGIN);
+  }, [isLoading, isAuthenticated, router, isLoginRoute]);
+
+  useEffect(() => {
+    if (isLoginRoute && isAuthenticated) router.replace(allRoutes.PORTAL + allRoutes.DASHBOARD);
+  }, [isLoginRoute, isAuthenticated, router]);
+
+  // The staff sign-in page is its own full-page layout — no sidebar/top bar, no auth gate.
+  if (isLoginRoute) return <>{children}</>;
 
   return (
     <div className="min-h-screen bg-[#FAF5EE] text-[#1F1A15]">
@@ -25,6 +38,7 @@ export default function PortalShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
+      <OfflineBanner message="You're offline. Changes you make won't save until the connection is back." />
       <div className="mx-auto flex gap-6 p-4 lg:p-6">
         {/* desktop sidebar */}
         <Sidebar drawer={drawer} setDrawer={setDrawer} />

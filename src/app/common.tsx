@@ -5,6 +5,7 @@
 
 import { COMPANY_NAME } from "@/lib/constants";
 import { allRoutes } from "@/routes/routes";
+import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { LucideIcon, Menu, X } from "lucide-react";
 import { ElementType, ReactNode, useEffect, useRef, useState } from "react";
 
@@ -444,6 +445,7 @@ export function Header({ active, onNavigate }: HeaderProps) {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <InstallAppButton label="Get the app" />
           <a
             href="#eyewear"
             onClick={() => go("eyewear")}
@@ -499,6 +501,7 @@ export function Header({ active, onNavigate }: HeaderProps) {
             <CButton href={allRoutes.LOGIN} className="w-full">
               Book an Eye Checkup
             </CButton>
+            <InstallAppButton label="Get the app" className="mt-3" />
           </div>
         </nav>
       </div>

@@ -21,8 +21,6 @@ import { allRoutes } from "@/routes/routes";
 /* ------------------------------------------------------------------ */
 
 
-export type ACCOUNT_TYPE = "user" | "customer";
-
 const ONCE_IN: {
   icon: LucideIcon;
   title: string;

@@ -7,19 +7,16 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
-  Globe,
   Headset,
   Lock,
   LucideIcon,
   Mail,
-  MessageCircle,
   Phone,
   Sparkles,
   User,
 } from "lucide-react";
-import { ACCOUNT_TYPE } from "./page";
 import { allRoutes } from "@/routes/routes";
-import { useLoginCustomer, useLoginUser } from "@/modules/auth/auth-api";
+import { useLoginCustomer } from "@/modules/auth/auth-api";
 import {
   ChangeEventHandler,
   FormEvent,
@@ -124,7 +121,6 @@ type Mode = "signin" | "signup";
 function AuthCard() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("signin");
-  const [accountType, setAccountType] = useState<ACCOUNT_TYPE>("customer");
   const [remember, setRemember] = useState(true);
   const [status, setStatus] = useState<{
     type: "ok" | "error";
@@ -132,12 +128,10 @@ function AuthCard() {
   } | null>(null);
 
   const loginCustomer = useLoginCustomer();
-  const loginUser = useLoginUser();
   const createCustomer = useSelfCreateCustomer();
 
   const isSignIn = mode === "signin";
-  const isPending =
-    loginCustomer.isPending || loginUser.isPending || createCustomer.isPending;
+  const isPending = loginCustomer.isPending || createCustomer.isPending;
 
   const switchMode = (m: Mode) => {
     setMode(m);
@@ -174,7 +168,6 @@ function AuthCard() {
             type: "success",
           });
           setMode("signin");
-          setAccountType("customer");
           proceedToLogin({ email, password, onError });
         },
         onError,
@@ -192,22 +185,16 @@ function AuthCard() {
     password: string;
     onError: (error: Error) => void;
   }) => {
-    const login = accountType === "customer" ? loginCustomer : loginUser;
-    login.mutate(
+    loginCustomer.mutate(
       { email, password, remember },
       {
         onSuccess: () => {
-          // Adjust these routes to your app
           showToast({
             title: "Login Successful",
             message: "You have succesfully logged in!",
             type: "success",
           });
-          router.replace(
-            accountType === "customer"
-              ? allRoutes.PORTAL + allRoutes.DASHBOARD
-              : allRoutes.PORTAL + allRoutes.DASHBOARD,
-          );
+          router.replace(allRoutes.PORTAL + allRoutes.DASHBOARD);
         },
         onError,
       },
@@ -255,37 +242,6 @@ function AuthCard() {
           ? "Sign in to book appointments and order spectacles with your prescription on file."
           : "Save your prescription, track orders, and book faster eye checkups."}
       </p>
-
-      {/* customer / staff toggle, sign-in only */}
-      {isSignIn && (
-        <div
-          role="radiogroup"
-          aria-label="Account type"
-          className="mt-5 grid grid-cols-2 rounded-full border border-[#E6D9C6] bg-[#F6EFE4] p-1 text-sm font-medium"
-        >
-          {(
-            [
-              ["customer", "I'm a patient"],
-              ["user", "I'm staff"],
-            ] as [ACCOUNT_TYPE, string][]
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              role="radio"
-              aria-checked={accountType === value}
-              onClick={() => setAccountType(value)}
-              className={`rounded-full py-2 transition-colors ${
-                accountType === value
-                  ? "bg-white shadow-sm"
-                  : "text-[#1F1A15]/60 hover:text-[#1F1A15]"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
 
       <form className="mt-4 grid gap-5" onSubmit={onSubmit} noValidate={false}>
         {!isSignIn && (
@@ -436,6 +392,18 @@ function AuthCard() {
           <Headset size={14} /> Need help? Chat with us
         </a>
       </p>
+
+      {isSignIn && (
+        <p className="mt-4 text-center text-sm text-[#1F1A15]/55">
+          Staff member?{" "}
+          <Link
+            href={allRoutes.PORTAL + allRoutes.LOGIN}
+            className="border-b border-[#8A6A4A]/50 font-medium text-[#1F1A15]"
+          >
+            Sign in here
+          </Link>
+        </p>
+      )}
     </section>
   );
 }
