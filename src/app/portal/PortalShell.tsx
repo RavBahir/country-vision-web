@@ -1,6 +1,7 @@
 "use client";
 
 import { showToast } from "@/components/CustomToast";
+import { OfflineBanner } from "@/components/pwa/offline-banner";
 import { useSession } from "@/modules/auth/session";
 import TopNav from "@/modules/layout/Header";
 import Sidebar from "@/modules/layout/Sidebar";
@@ -25,6 +26,7 @@ export default function PortalShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
+      <OfflineBanner message="You're offline. Changes you make won't save until the connection is back." />
       <div className="mx-auto flex gap-6 p-4 lg:p-6">
         {/* desktop sidebar */}
         <Sidebar drawer={drawer} setDrawer={setDrawer} />

@@ -9,6 +9,7 @@ import Footer from "@/modules/website/Footer";
 import Hero from "@/modules/website/Hero";
 import Lenses from "@/modules/website/Lenses";
 import Reviews from "@/modules/website/Reviews";
+import { OfflineBanner } from "@/components/pwa/offline-banner";
 import {
   useEffect
 } from "react";
@@ -43,6 +44,7 @@ export default function Page() {
       >
         Skip to content
       </a>
+      <OfflineBanner message="You're offline. Some pages may be out of date until the connection is back." />
       <Header active={active} onNavigate={setActive} />
       <main>
         <Hero />

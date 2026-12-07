@@ -1,5 +1,6 @@
 import { TODAY } from "@/lib/format";
 import { allRoutes } from "@/routes/routes";
+import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { Bell, CalendarDays, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -111,6 +112,7 @@ const TopNav = ({
       </div>
 
       <div className="flex items-center gap-2">
+        <InstallAppButton label="Get the app" className="hidden md:inline-flex" />
         <Link href={allRoutes.PORTAL + allRoutes.CALENDAR}>
           <button
             className="relative grid h-10 w-10 place-items-center hover:cursor-pointer rounded-full border border-[#E6D9C6] hover:bg-[#F1E7D8]"
